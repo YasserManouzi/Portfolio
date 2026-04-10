@@ -52,6 +52,12 @@
   "education_date": "2020 - 2024", 
   "education_desc": "Spécialisation en développement d'applications web et mobiles, couvrant un large éventail de technologies et de méthodologies de développement.",
 
+  
+  "education_degree2": "Baccaulauréat en informatique (Parcours court)", 
+  "education_school2": "UQAM", 
+  "education_date2": "En cours 2025 - 2026", 
+  "education_desc2": "Formation axée sur la conception logicielle avancée, l'analyse algorithmique et la maîtrise des architectures systèmes modernes pour résoudre des problèmes technologiques complexes.",
+
   "education_courses_title": "Cours pertinents",
   "course_project_dev_title": "Projet et Développement",
   "course_project_dev_desc": "Gestion d'un projet full-stack (C#) en équipe pour créer une application de gestion de stages, en appliquant les méthodologies Agile et Scrum.",
@@ -99,22 +105,27 @@
 
   "footer_text": "© 2025 Yasser. Tous droits réservés.",
 
-  "project1_card_title": "Projet 1",
+  "project_stages_card_title": "Gestion de Stages (.NET)",
+"project_stages_page_title": "Plateforme de Gestion de Stages Professionnels",
+"project_stages_description": "Application WebAssembly moderne pour la gestion du cycle complet des stages étudiants.",
+"project_stages_details": "Cette application full-stack a été conçue pour centraliser le processus de recrutement des stagiaires. Côté client, Blazor WebAssembly offre une interface réactive et dynamique. Côté serveur, une API ASP.NET Core communique avec une base de données SQL Server via Entity Framework Core. Le système gère les comptes utilisateurs, les offres de stages, les candidatures et le suivi des évaluations.",
+
+  "project1_card_title": "App Mobile : Recherche de Stages",
   "project1_page_title": "StageEtu - Application Mobile",
   "project1_description": "Application mobile pour la gestion des stages étudiants.",
   "project1_details": "L'application, codée en Kotlin, est conçue pour gérer les stages d'un étudiant. Ses fonctionnalités principales incluent des interfaces de connexion, d'inscription et de modification de profil. L'utilisateur peut accéder aux détails pertinents de son profil de stage directement depuis le menu d'accueil. L'application dispose d'une page de connexion, d'inscription, de modification de profil, et d'une page d'accueil pour un compte connecté. Une fois connecté, l'utilisateur peut rechercher des stages sur une page dédiée et consulter son accueil personnel avec toutes les informations importantes. L'application est toujours en cours de développement actif.",
 
-  "project2_card_title": "Projet 2",
+  "project2_card_title": "Jeu de Bataille Navale",
   "project2_page_title": "Jeu de Bataille Navale",
   "project2_description": "Jeu de bataille navale client/serveur en Java.",
   "project2_details": "L'application permet de générer des joueurs qui ont participé à une partie. Elle permet aussi de vérifier les statistiques de chaque joueur sélectionné, avec un menu pour accéder à la page des joueurs. Fonctionnalités : Ajout de joueurs, suppression de joueurs, et consultation des statistiques. Note : Les statistiques sont identiques pour chaque joueur et se mettent à jour à chaque ajout.",
   
-  "project3_card_title": "Projet 3",
+  "project3_card_title": "Système de Gestion Bancaire",
   "project3_page_title": "Application de Gestion Bancaire",
   "project3_description": "Application de gestion de comptes bancaires en Java.",
   "project3_details": "Une interface développée avec Swing qui permet la gestion de comptes bancaires avec des fonctionnalités telles que la connexion utilisateur, l'ajout de nouveaux comptes bancaires, et la réalisation de diverses opérations par l'utilisateur. Disponible en version console et interface graphique. ",
 
-  "project4_card_title": "Projet 4",
+  "project4_card_title": "Jeu de Dés Interactif",
   "project4_page_title": "Jeu de Dés en C#",
   "project4_description": "Un jeu développé en C# avec deux joueurs.",
   "project4_details": "Un jeu développé en C# qui implique la manipulation de dés avec deux joueurs. Les règles sont simples. Chaque joueur doit lancer le dé. Celui avec le nombre le plus élevé obtient un point. Un joueur gagne la partie lorsqu'il atteint 5 points."

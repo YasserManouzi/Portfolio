@@ -53,6 +53,12 @@
   "education_desc": "Specializing in web and mobile application development, covering a wide range of technologies and development methodologies.", 
 
 
+  "education_degree2": "Bachelor's Degree in Computer Science (Short Program)", 
+  "education_school2": "UQAM", 
+  "education_date2": "In progress 2025 - 2026", 
+  "education_desc2": "Program focused on advanced software design, algorithmic analysis, and the mastery of modern system architectures to solve complex technological problems.",
+
+
   "education_courses_title": "Relevant Courses",
   "course_project_dev_title": "Project and Development",
   "course_project_dev_desc": "Managed a full-stack team project (C#) to build an internship management application, applying Agile and Scrum methodologies.",
@@ -99,22 +105,27 @@
 
   "footer_text": "© 2025 Yasser. All rights reserved.",
 
-  "project1_card_title": "Project 1",
+  "project_stages_card_title": "Internship Management (.NET)",
+"project_stages_page_title": "Professional Internship Management Platform",
+"project_stages_description": "Modern WebAssembly application for managing the complete lifecycle of student internships.",
+"project_stages_details": "This full-stack application was designed to centralize the intern recruitment process. On the client side, Blazor WebAssembly provides a responsive and dynamic interface. On the server side, an ASP.NET Core API communicates with a SQL Server database via Entity Framework Core. The system manages user accounts, internship postings, applications, and evaluation tracking.",
+
+  "project1_card_title": "Mobile App: Internship Search",
   "project1_page_title": "StageEtu - Mobile Application",
   "project1_description": "Mobile application for student internship management.",
   "project1_details": "The application, coded in Kotlin, is designed to manage a student's internships. Its main features include login, registration, and profile editing interfaces. The user can access relevant details about their internship profile directly from the home menu. The application has a login page, a registration page, a profile editing page, and a home page for a logged-in account. Once logged in, the user can search for internships on a dedicated search page and view their personal dashboard with all important information. The application is still a work in progress and under active development.",
 
-  "project2_card_title": "Project 2",
+  "project2_card_title": "Battleship Game",
   "project2_page_title": "Battleship Game",
   "project2_description": "Client/server battleship game in Java.",
   "project2_details": "The application allows generating players who have played a game. It also allows checking the stats of each selected player. There is also a menu to join the players' page. Features: Add players, delete players, and view player stats. Note: Player stats are the same for each player. Each time a player is added, it adopts the new player's stats, and they are the same for all players.",
 
-  "project3_card_title": "Project 3",
+  "project3_card_title": "Banking Management System",
   "project3_page_title": "Bank Management Application",
   "project3_description": "Bank account management application in Java.",
-  "project3_details": "Details about the bank management application...",
+  "project3_details": "An interface developed with Swing for managing bank accounts, featuring user login, the addition of new bank accounts, and the execution of various user operations. Available in both console and graphical user interface (GUI) versions.",
 
-  "project4_card_title": "Project 4",
+  "project4_card_title": "Interactive Dice Game",
   "project4_page_title": "Dice Game in C#",
   "project4_description": "A game developed in C# involving two players and dice.",
   "project4_details": "A game developed in C# that involves dice manipulation with two players. The rules are simple. Each player needs to roll the die. The one with the higher number gets a point. A player wins the game when they reach 5 points."

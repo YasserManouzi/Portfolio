@@ -43,16 +43,21 @@ const Navbar = ({ isScrolled, currentPage, setCurrentPage, scrollToSection, acti
     };
 
       /**
-     * Génère les classes CSS pour les liens de section, en gérant l'état actif/inactif.
+     * Génère les classes CSS pour les liens de section, en gérant l'état actif/inactif et le soulignement.
      * @param {string} sectionId - L'ID de la section pour ce lien.
      * @returns {string} Les classes CSS Tailwind.
      */
     const getLinkClassName = (sectionId) => {
         const isActive = (currentPage === 'home' && activeSection === sectionId);
-        return `transition-colors duration-300 dark:text-gray-300 ${
+        
+        // Couleur personnalisée pour la bordure (remplacez par votre code couleur)
+        const activeBorderColor = 'border-[#38bdf8]'; 
+        const activeTextColor = 'text-sky-500 dark:text-[#38bdf8]';
+
+        return `relative pb-1 transition-all duration-300 dark:text-gray-300 font-medium ${
             isActive
-                ? 'text-sky-500 dark:text-sky-400 font-semibold' // Style ACTIF (plus visible en sombre)
-                : 'font-medium hover:text-sky-500 dark:hover:text-sky-400' // Style INACTIF
+                ? `${activeTextColor} border-b-2 ${activeBorderColor}` 
+                : 'hover:text-sky-500 dark:hover:text-[#38bdf8] border-b-2 border-transparent' 
         }`;
     };
 
@@ -62,10 +67,14 @@ const Navbar = ({ isScrolled, currentPage, setCurrentPage, scrollToSection, acti
      */
     const getCoverLetterClassName = () => {
         const isActive = currentPage === 'coverLetter';
-        return `transition-colors duration-300 dark:text-gray-300 ${
+        
+        const activeBorderColor = 'border-[#38bdf8]';
+        const activeTextColor = 'text-sky-500 dark:text-[#38bdf8]';
+
+        return `relative pb-1 transition-all duration-300 dark:text-gray-300 font-medium ${
             isActive
-                ? 'text-sky-500 dark:text-sky-400 font-semibold'
-                : 'font-medium hover:text-sky-500 dark:hover:text-sky-400'
+                ? `${activeTextColor} border-b-2 ${activeBorderColor}`
+                : 'hover:text-sky-500 dark:hover:text-[#38bdf8] border-b-2 border-transparent'
         }`;
     }
     return (
@@ -90,13 +99,14 @@ const Navbar = ({ isScrolled, currentPage, setCurrentPage, scrollToSection, acti
                     }}
                 >
                     <motion.div
-                        whileHover={{ scale: 1.15, rotate: 10 }}
-                        whileTap={{ scale: 0.9 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                        className="flex items-center"
-                    >
-                        <svg className="w-8 h-8 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
-                    </motion.div>
+    whileHover={{ scale: 1.15, rotate: 10 }}
+    whileTap={{ scale: 0.9 }}
+    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    className="flex items-center"
+>
+    {/* On remplace l'ancien <svg> par notre nouveau fichier image */}
+    <img src="images/logo.svg" alt="Logo Yasser" className="w-10 h-10" />
+</motion.div>
                 </a>
 
                 <div className="flex items-center gap-4">

@@ -159,7 +159,7 @@ const App = () => {
     const renderContent = () => {
     const project = projectsData.find(p => p.id === currentPage);
     if (project) {
-            return <ProjectPage scrollToSection={scrollToSection} title={project.pageTitle} description={project.description} fullImage={project.fullImage} details={project.details} />;
+            return <ProjectPage scrollToSection={scrollToSection} title={project.pageTitle} description={project.description} images={project.images} details={project.details} />;
     }
     switch (currentPage) {
         case 'coverLetter':

@@ -146,9 +146,17 @@ const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, 
                             {projectsData.map((project) => (
                                 <article key={project.id} className="group bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 transform hover:-translate-y-2 cursor-pointer" onClick={() => setCurrentPage(project.id)}>
                                     <div className="flex-grow">
-                                        <div className="h-40 mb-6 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
-                                            <img src={project.image} alt={`${t('project_image_alt')} ${project.cardTitle}`} className={`w-full h-full object-contain transition-transform duration-300 group-hover:scale-105 border-4 ${project.borderColor}`} />
-                                        </div>
+                                        {/* On utilise un fond transparent et on centre l'image verticalement/horizontalement */}
+{/* On remplace bg-transparent par un fond sombre élégant (ex: bg-slate-900) */}
+<div className="h-48 mb-6 overflow-hidden flex items-center justify-center rounded-t-xl relative group/image bg-[#2E3E50]">
+    <img 
+        src={project.image} 
+        alt={`${t('project_image_alt')} ${project.cardTitle}`} 
+        
+        className={`w-full h-full object-contain transition-transform duration-500 group-hover:scale-105`} 
+    />
+    
+</div>
                                         <h3 className="text-xl font-semibold mb-2 font-heading dark:text-white">{project.cardTitle}</h3>
                                         <p className="text-gray-600 dark:text-gray-400 mb-4">{project.description}</p>
                                         <div className="mt-auto pt-4 flex justify-between items-center">
@@ -230,22 +238,29 @@ const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, 
                     </div>
                 </section>
             </FadeInSection>
-
-            {/* ======================= SECTION FORMATION ======================= */}
+{/* ======================= SECTION FORMATION ======================= */}
             <FadeInSection>
                 <section id="formation" ref={formationRef} className="relative overflow-hidden py-24 bg-white dark:bg-gray-950 transition-colors">
                     <div className="relative z-10 max-w-4xl mx-auto px-6">
                         <h2 className="text-4xl font-bold text-center mb-12 font-heading dark:text-white">{t('education_title')}</h2>
-                        <div className="space-y-8">
-                            <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
+                        
+                        {/* UN SEUL CONTENEUR PARENT POUR LES DEUX FORMATIONS */}
+                        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 dark:before:via-gray-700 before:to-transparent">
+                            
+                            {/* Carte 1 : Technique (Montmorency) */}
+                            <div className="relative z-10 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-sky-500 hover:shadow-xl transition-shadow duration-300">
                                 <div className="flex justify-between items-start flex-wrap gap-2">
                                     <div>
                                         <h3 className="text-xl font-semibold font-heading dark:text-white">{t('education_degree')}</h3>
                                         <p className="text-lg text-sky-500">{t('education_school')}</p>
                                     </div>
-                                    <span className="text-gray-500 dark:text-gray-400 mt-2 sm:mt-0">{t('education_date')}</span>
+                                    <span className="text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full mt-2 sm:mt-0">
+                                        {t('education_date')}
+                                    </span>
                                 </div>
                                 <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">{t('education_desc')}</p>
+                                
+                                {/* Liste des cours (Montmorency) */}
                                 <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
                                     <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">{t('education_courses_title')}</h4>
                                     <ul className="space-y-3 list-disc list-inside text-gray-600 dark:text-gray-300">
@@ -257,10 +272,27 @@ const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, 
                                     </ul>
                                 </div>
                             </div>
+
+                            {/* Carte 2 : Baccalauréat (UQAM) */}
+                            <div className="relative z-10 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-sky-500 hover:shadow-xl transition-shadow duration-300">
+                                <div className="flex justify-between items-start flex-wrap gap-2">
+                                    <div>
+                                        <h3 className="text-xl font-semibold font-heading dark:text-white">{t('education_degree2')}</h3>
+                                        <p className="text-lg text-sky-500">{t('education_school2')}</p>
+                                    </div>
+                                    <span className="text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full mt-2 sm:mt-0">
+                                        {t('education_date2')}
+                                    </span>
+                                </div>
+                                <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">{t('education_desc2')}</p>
+                            </div>
+
                         </div>
                     </div>
                 </section>
             </FadeInSection>
+
+        
 
             {/* ======================= SECTION À PROPOS ======================= */}
             <FadeInSection>
@@ -319,7 +351,7 @@ const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, 
                    <div className="relative z-10 max-w-xl mx-auto px-6 text-center">
                         <h2 className="text-4xl font-bold mb-4 font-heading dark:text-white">{t('contact_title')}</h2>
                         <p className="text-gray-700 dark:text-gray-300 mb-6">{t('contact_subtitle')}</p>
-                        <a href="mailto:yasser.manouzi.pro@gmail.com" className="inline-block px-8 py-4 bg-sky-500 text-white rounded-full shadow-lg hover:bg-sky-600 transition-colors transform hover:-translate-y-1">{t('nav_contact_me')}</a>
+                        <a href="mailto:yassermanouzi@outlook.com" className="inline-block px-8 py-4 bg-sky-500 text-white rounded-full shadow-lg hover:bg-sky-600 transition-colors transform hover:-translate-y-1">{t('nav_contact_me')}</a>
                     </div>
                 </section>
             </FadeInSection>
