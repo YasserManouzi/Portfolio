@@ -120,119 +120,308 @@ const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, 
 
             {/* ======================= SECTION EXPÉRIENCE ======================= */}
             <FadeInSection>
-                <section id="experience" ref={experienceRef} className="relative overflow-hidden py-24 bg-gray-50 dark:bg-gray-950 transition-colors">
-                    <div className="relative z-10 max-w-4xl mx-auto px-6">
-                        <h2 className="text-4xl font-bold text-center mb-12 font-heading dark:text-white">{t('experience_title')}</h2>
-                        <div className="space-y-16">
-                            <div className="flex flex-col sm:flex-row items-start gap-8">
-                                <div className="w-24 h-24 flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-md flex items-center justify-center p-2"><img src={t('experience_job1_logo')} alt={`Logo de ${t('experience_job1_company')}`} className="object-contain h-full w-full" /></div>
-                                <div className="flex-grow">
-                                    <div className="flex justify-between items-start flex-wrap gap-2">
-                                        <div>
-                                            <h3 className="text-xl font-semibold font-heading dark:text-white">{t('experience_job1_title')}</h3>
-                                            <p className="text-lg text-sky-500">{t('experience_job1_company')}</p>
-                                        </div>
-                                        <span className="text-gray-500 dark:text-gray-400 text-sm sm:text-base">{t('experience_job1_date')}</span>
-                                    </div>
-                                    <p className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">{t('experience_job1_desc')}</p>
-                                </div>
+    <section id="experience" ref={experienceRef} className="relative overflow-hidden py-24 bg-gray-50 dark:bg-gray-950 transition-colors">
+        <div className="relative z-10 max-w-4xl mx-auto px-6">
+            <h2 className="text-4xl font-bold text-center mb-12 font-heading dark:text-white">{t('experience_title')}</h2>
+
+            <div className="space-y-12">
+                {/* ==================== EXPÉRIENCE 1 : CROESUS ==================== */}
+                <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8 p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900/60 border border-gray-200/80 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-center p-2">
+                        <img
+                            src={t('experience_job1_logo')}
+                            alt={`Logo de ${t('experience_job1_company')}`}
+                            className="object-contain h-full w-full"
+                        />
+                    </div>
+                    <div className="flex-grow w-full">
+                        <div className="flex justify-between items-start flex-wrap gap-2">
+                            <div>
+                                <h3 className="text-xl font-semibold font-heading text-gray-900 dark:text-white">
+                                    {t('experience_job1_title')}
+                                </h3>
+                                <p className="text-lg font-medium text-sky-500">
+                                    {t('experience_job1_company')}
+                                </p>
                             </div>
-                            <div className="flex flex-col sm:flex-row items-start gap-8">
-                                <div className="w-24 h-24 flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-md flex items-center justify-center p-2"><img src={t('experience_job2_logo')} alt={`Logo de ${t('experience_job2_company')}`} className="object-contain h-full w-full" /></div>
-                                <div className="flex-grow">
-                                    <div className="flex justify-between items-start flex-wrap gap-2">
-                                        <div>
-                                            <h3 className="text-xl font-semibold font-heading dark:text-white">{t('experience_job2_title')}</h3>
-                                            <p className="text-lg text-sky-500">{t('experience_job2_company')}</p>
-                                        </div>
-                                        <span className="text-gray-500 dark:text-gray-400 text-sm sm:text-base">{t('experience_job2_date')}</span>
-                                    </div>
-                                    <p className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">{t('experience_job2_desc')}</p>
-                                </div>
+                            <span className="text-xs sm:text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full">
+                                {t('experience_job1_date')}
+                            </span>
+                        </div>
+
+                        <div className="mt-4 space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+                            <div>
+                                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-sky-500 mb-2">
+                                    {t('exp_croesus_highlights_title')}
+                                </h4>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm sm:text-base">
+                                    <li>{t('exp_croesus_highlight_1')}</li>
+                                    <li>{t('exp_croesus_highlight_2')}</li>
+                                    <li>{t('exp_croesus_highlight_3')}</li>
+                                </ul>
                             </div>
-                            <div className="flex flex-col sm:flex-row items-start gap-8">
-                                <div className="w-24 h-24 flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-md flex items-center justify-center p-2"><img src={t('experience_job3_logo')} alt={`Logo de ${t('experience_job3_company')}`} className="object-contain h-full w-full" /></div>
-                                <div className="flex-grow">
-                                    <div className="flex justify-between items-start flex-wrap gap-2">
-                                        <div>
-                                            <h3 className="text-xl font-semibold font-heading dark:text-white">{t('experience_job3_title')}</h3>
-                                            <p className="text-lg text-sky-500">{t('experience_job3_company')}</p>
-                                        </div>
-                                        <span className="text-gray-500 dark:text-gray-400 text-sm sm:text-base">{t('experience_job3_date')}</span>
-                                    </div>
-                                    <p className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">{t('experience_job3_desc')}</p>
-                                </div>
-                            </div>
-                            <div className="flex flex-col sm:flex-row items-start gap-8">
-                                <div className="w-24 h-24 flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-md flex items-center justify-center p-2"><img src={t('experience_job4_logo')} alt={`Logo de ${t('experience_job4_company')}`} className="object-contain h-full w-full" /></div>
-                                <div className="flex-grow">
-                                    <div className="flex justify-between items-start flex-wrap gap-2">
-                                        <div>
-                                            <h3 className="text-xl font-semibold font-heading dark:text-white">{t('experience_job4_title')}</h3>
-                                            <p className="text-lg text-sky-500">{t('experience_job4_company')}</p>
-                                        </div>
-                                        <span className="text-gray-500 dark:text-gray-400 text-sm sm:text-base">{t('experience_job4_date')}</span>
-                                    </div>
-                                    <p className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">{t('experience_job4_desc')}</p>
-                                </div>
+
+                            <div className="pt-3 border-t border-gray-200 dark:border-gray-700/80">
+                                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-gray-800 dark:text-gray-200 mb-2">
+                                    {t('exp_croesus_learnings_title')}
+                                </h4>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm sm:text-base">
+                                    <li>{t('exp_croesus_learning_1')}</li>
+                                    <li>{t('exp_croesus_learning_2')}</li>
+                                    <li>{t('exp_croesus_learning_3')}</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
-                </section>
-            </FadeInSection>
+                </div>
+
+                {/* ==================== EXPÉRIENCE 2 : IN4 SÉCURITÉ ==================== */}
+                <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8 p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900/60 border border-gray-200/80 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-center p-2">
+                        <img
+                            src={t('experience_job2_logo')}
+                            alt={`Logo de ${t('experience_job2_company')}`}
+                            className="object-contain h-full w-full"
+                        />
+                    </div>
+                    <div className="flex-grow w-full">
+                        <div className="flex justify-between items-start flex-wrap gap-2">
+                            <div>
+                                <h3 className="text-xl font-semibold font-heading text-gray-900 dark:text-white">
+                                    {t('experience_job2_title')}
+                                </h3>
+                                <p className="text-lg font-medium text-sky-500">
+                                    {t('experience_job2_company')}
+                                </p>
+                            </div>
+                            <span className="text-xs sm:text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full">
+                                {t('experience_job2_date')}
+                            </span>
+                        </div>
+
+                        <div className="mt-4 space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+                            <div>
+                                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-sky-500 mb-2">
+                                    {t('exp_job2_highlights_title')}
+                                </h4>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm sm:text-base">
+                                    <li>{t('exp_job2_highlight_1')}</li>
+                                    <li>{t('exp_job2_highlight_2')}</li>
+                                </ul>
+                            </div>
+
+                            <div className="pt-3 border-t border-gray-200 dark:border-gray-700/80">
+                                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-gray-800 dark:text-gray-200 mb-2">
+                                    {t('exp_job2_learnings_title')}
+                                </h4>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm sm:text-base">
+                                    <li>{t('exp_job2_learning_1')}</li>
+                                    <li>{t('exp_job2_learning_2')}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* ==================== EXPÉRIENCE 3 : H&M ==================== */}
+                <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8 p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900/60 border border-gray-200/80 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-center p-2">
+                        <img
+                            src={t('experience_job3_logo')}
+                            alt={`Logo de ${t('experience_job3_company')}`}
+                            className="object-contain h-full w-full"
+                        />
+                    </div>
+                    <div className="flex-grow w-full">
+                        <div className="flex justify-between items-start flex-wrap gap-2">
+                            <div>
+                                <h3 className="text-xl font-semibold font-heading text-gray-900 dark:text-white">
+                                    {t('experience_job3_title')}
+                                </h3>
+                                <p className="text-lg font-medium text-sky-500">
+                                    {t('experience_job3_company')}
+                                </p>
+                            </div>
+                            <span className="text-xs sm:text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full">
+                                {t('experience_job3_date')}
+                            </span>
+                        </div>
+
+                        <div className="mt-4 space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+                            <div>
+                                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-sky-500 mb-2">
+                                    {t('exp_job3_highlights_title')}
+                                </h4>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm sm:text-base">
+                                    <li>{t('exp_job3_highlight_1')}</li>
+                                    <li>{t('exp_job3_highlight_2')}</li>
+                                </ul>
+                            </div>
+
+                            <div className="pt-3 border-t border-gray-200 dark:border-gray-700/80">
+                                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-gray-800 dark:text-gray-200 mb-2">
+                                    {t('exp_job3_learnings_title')}
+                                </h4>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm sm:text-base">
+                                    <li>{t('exp_job3_learning_1')}</li>
+                                    <li>{t('exp_job3_learning_2')}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* ==================== EXPÉRIENCE 4 : MAXI & CIE ==================== */}
+                <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8 p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900/60 border border-gray-200/80 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-center p-2">
+                        <img
+                            src={t('experience_job4_logo')}
+                            alt={`Logo de ${t('experience_job4_company')}`}
+                            className="object-contain h-full w-full"
+                        />
+                    </div>
+                    <div className="flex-grow w-full">
+                        <div className="flex justify-between items-start flex-wrap gap-2">
+                            <div>
+                                <h3 className="text-xl font-semibold font-heading text-gray-900 dark:text-white">
+                                    {t('experience_job4_title')}
+                                </h3>
+                                <p className="text-lg font-medium text-sky-500">
+                                    {t('experience_job4_company')}
+                                </p>
+                            </div>
+                            <span className="text-xs sm:text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full">
+                                {t('experience_job4_date')}
+                            </span>
+                        </div>
+
+                        <div className="mt-4 space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+                            <div>
+                                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-sky-500 mb-2">
+                                    {t('exp_job4_highlights_title')}
+                                </h4>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm sm:text-base">
+                                    <li>{t('exp_job4_highlight_1')}</li>
+                                    <li>{t('exp_job4_highlight_2')}</li>
+                                </ul>
+                            </div>
+
+                            <div className="pt-3 border-t border-gray-200 dark:border-gray-700/80">
+                                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-gray-800 dark:text-gray-200 mb-2">
+                                    {t('exp_job4_learnings_title')}
+                                </h4>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm sm:text-base">
+                                    <li>{t('exp_job4_learning_1')}</li>
+                                    <li>{t('exp_job4_learning_2')}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</FadeInSection>
 {/* ======================= SECTION FORMATION ======================= */}
             <FadeInSection>
-                <section id="formation" ref={formationRef} className="relative overflow-hidden py-24 bg-white dark:bg-gray-950 transition-colors">
-                    <div className="relative z-10 max-w-4xl mx-auto px-6">
-                        <h2 className="text-4xl font-bold text-center mb-12 font-heading dark:text-white">{t('education_title')}</h2>
-                        
-                        {/* UN SEUL CONTENEUR PARENT POUR LES DEUX FORMATIONS */}
-                        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 dark:before:via-gray-700 before:to-transparent">
-                            
-                            {/* Carte 1 : Technique (Montmorency) */}
-                            <div className="relative z-10 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-sky-500 hover:shadow-xl transition-shadow duration-300">
-                                <div className="flex justify-between items-start flex-wrap gap-2">
-                                    <div>
-                                        <h3 className="text-xl font-semibold font-heading dark:text-white">{t('education_degree')}</h3>
-                                        <p className="text-lg text-sky-500">{t('education_school')}</p>
-                                    </div>
-                                    <span className="text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full mt-2 sm:mt-0">
-                                        {t('education_date')}
-                                    </span>
-                                </div>
-                                <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">{t('education_desc')}</p>
-                                
-                                {/* Liste des cours (Montmorency) */}
-                                <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-                                    <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">{t('education_courses_title')}</h4>
-                                    <ul className="space-y-3 list-disc list-inside text-gray-600 dark:text-gray-300">
-                                        <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_project_dev_title')}:</strong> {t('course_project_dev_desc')}</li>
-                                        <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_data_structures_title')}:</strong> {t('course_data_structures_desc')}</li>
-                                        <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_mobile_app_title')}:</strong> {t('course_mobile_app_desc')}</li>
-                                        <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_iot_title')}:</strong> {t('course_iot_desc')}</li>
-                                        <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_communication_title')}:</strong> {t('course_communication_desc')}</li>
-                                    </ul>
-                                </div>
-                            </div>
+    <section id="formation" ref={formationRef} className="relative overflow-hidden py-24 bg-white dark:bg-gray-950 transition-colors">
+        <div className="relative z-10 max-w-4xl mx-auto px-6">
+            <h2 className="text-4xl font-bold text-center mb-12 font-heading dark:text-white">{t('education_title')}</h2>
 
-                            {/* Carte 2 : Baccalauréat (UQAM) */}
-                            <div className="relative z-10 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-sky-500 hover:shadow-xl transition-shadow duration-300">
-                                <div className="flex justify-between items-start flex-wrap gap-2">
-                                    <div>
-                                        <h3 className="text-xl font-semibold font-heading dark:text-white">{t('education_degree2')}</h3>
-                                        <p className="text-lg text-sky-500">{t('education_school2')}</p>
-                                    </div>
-                                    <span className="text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full mt-2 sm:mt-0">
-                                        {t('education_date2')}
-                                    </span>
-                                </div>
-                                <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">{t('education_desc2')}</p>
-                            </div>
+            {/* Conteneur parent avec la ligne verticale */}
+            <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 dark:before:via-gray-700 before:to-transparent">
 
+                {/* Carte 1 : Université Laval (la plus récente / en cours) */}
+                <div className="relative z-10 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-sky-500 hover:shadow-xl transition-shadow duration-300">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+                        <div className="w-16 h-16 flex-shrink-0 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-center p-2">
+                            <img
+                                src={t('education_logo_ulaval')}
+                                alt={`Logo de ${t('education_school3')}`}
+                                className="object-contain h-full w-full"
+                            />
+                        </div>
+                        <div className="flex-grow">
+                            <div className="flex justify-between items-start flex-wrap gap-2">
+                                <div>
+                                    <h3 className="text-xl font-semibold font-heading dark:text-white">{t('education_degree3')}</h3>
+                                    <p className="text-lg text-sky-500">{t('education_school3')}</p>
+                                </div>
+                                <span className="text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full mt-2 sm:mt-0">
+                                    {t('education_date3')}
+                                </span>
+                            </div>
+                            <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">{t('education_desc3')}</p>
                         </div>
                     </div>
-                </section>
-            </FadeInSection>
+                </div>
+
+                {/* Carte 2 : Technique (Montmorency) */}
+                <div className="relative z-10 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-sky-500 hover:shadow-xl transition-shadow duration-300">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+                        <div className="w-16 h-16 flex-shrink-0 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-center p-2">
+                            <img
+                                src={t('education_logo_montmorency')}
+                                alt={`Logo de ${t('education_school')}`}
+                                className="object-contain h-full w-full"
+                            />
+                        </div>
+                        <div className="flex-grow">
+                            <div className="flex justify-between items-start flex-wrap gap-2">
+                                <div>
+                                    <h3 className="text-xl font-semibold font-heading dark:text-white">{t('education_degree')}</h3>
+                                    <p className="text-lg text-sky-500">{t('education_school')}</p>
+                                </div>
+                                <span className="text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full mt-2 sm:mt-0">
+                                    {t('education_date')}
+                                </span>
+                            </div>
+                            <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">{t('education_desc')}</p>
+
+                            {/* Liste des cours (Montmorency) */}
+                            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                                <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">{t('education_courses_title')}</h4>
+                                <ul className="space-y-3 list-disc list-inside text-gray-600 dark:text-gray-300">
+                                    <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_project_dev_title')}:</strong> {t('course_project_dev_desc')}</li>
+                                    <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_data_structures_title')}:</strong> {t('course_data_structures_desc')}</li>
+                                    <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_mobile_app_title')}:</strong> {t('course_mobile_app_desc')}</li>
+                                    <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_iot_title')}:</strong> {t('course_iot_desc')}</li>
+                                    <li><strong className="font-medium text-gray-900 dark:text-white">{t('course_communication_title')}:</strong> {t('course_communication_desc')}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Carte 3 : Baccalauréat (UQAM) */}
+                <div className="relative z-10 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-sky-500 hover:shadow-xl transition-shadow duration-300">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+                        <div className="w-16 h-16 flex-shrink-0 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-center p-2">
+                            <img
+                                src={t('education_logo_uqam')}
+                                alt={`Logo de ${t('education_school2')}`}
+                                className="object-contain h-full w-full"
+                            />
+                        </div>
+                        <div className="flex-grow">
+                            <div className="flex justify-between items-start flex-wrap gap-2">
+                                <div>
+                                    <h3 className="text-xl font-semibold font-heading dark:text-white">{t('education_degree2')}</h3>
+                                    <p className="text-lg text-sky-500">{t('education_school2')}</p>
+                                </div>
+                                <span className="text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full mt-2 sm:mt-0">
+                                    {t('education_date2')}
+                                </span>
+                            </div>
+                            <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">{t('education_desc2')}</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</FadeInSection>
 
         
 
@@ -289,14 +478,49 @@ const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, 
 
             {/* ======================= SECTION CONTACT ======================= */}
             <FadeInSection>
-                <section id="contact" ref={contactRef} className="relative overflow-hidden py-24 bg-gray-50 dark:bg-gray-950 transition-colors">
-                   <div className="relative z-10 max-w-xl mx-auto px-6 text-center">
-                        <h2 className="text-4xl font-bold mb-4 font-heading dark:text-white">{t('contact_title')}</h2>
-                        <p className="text-gray-700 dark:text-gray-300 mb-6">{t('contact_subtitle')}</p>
-                        <a href="mailto:yassermanouzi@outlook.com" className="inline-block px-8 py-4 bg-sky-500 text-white rounded-full shadow-lg hover:bg-sky-600 transition-colors transform hover:-translate-y-1">{t('nav_contact_me')}</a>
-                    </div>
-                </section>
-            </FadeInSection>
+    <section id="contact" ref={contactRef} className="relative overflow-hidden py-24 bg-gray-50 dark:bg-gray-950 transition-colors">
+        <div className="relative z-10 max-w-xl mx-auto px-6 text-center">
+            <h2 className="text-4xl font-bold mb-4 font-heading dark:text-white">{t('contact_title')}</h2>
+            <p className="text-gray-700 dark:text-gray-300 mb-8">{t('contact_subtitle')}</p>
+
+            {/* Bouton principal + liens sociaux alignés */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                    href="mailto:yassermanouzi@outlook.com"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-sky-500 text-white font-semibold rounded-full shadow-lg hover:bg-sky-600 transition-all transform hover:-translate-y-1"
+                >
+                    {t('nav_contact_me')}
+                </a>
+
+                <div className="flex items-center gap-3">
+                    <a
+                        href="https://github.com/YasserManouzi"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Mon profil GitHub"
+                        className="inline-flex items-center justify-center p-4 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-sky-500 dark:hover:text-sky-400 hover:border-sky-500 dark:hover:border-sky-500 transition-all transform hover:-translate-y-1"
+                    >
+                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.475.087.643-.206.643-.453 0-.222-.007-.975-.011-1.912-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.619.069-.608.069-.608 1.006.07 1.532 1.037 1.532 1.037.89 1.529 2.336 1.087 2.909.832.091-.649.351-1.087.636-1.338-2.22-.253-4.555-1.115-4.555-4.945 0-1.093.39-1.988 1.029-2.695-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.022A9.606 9.606 0 0112 5.044c.85.004 1.701.114 2.492.327 1.909-1.292 2.747-1.022 2.747-1.022.546 1.379.203 2.398.1 2.65.64.707 1.029 1.602 1.029 2.695 0 3.83-2.339 4.687-4.562 4.935.359.307.678.915.678 1.846 0 1.338-.012 2.419-.012 2.747 0 .247.169.542.648.452C19.146 20.19 22 16.438 22 12.017 22 6.484 17.522 2 12 2z" clipRule="evenodd"/>
+                        </svg>
+                    </a>
+
+                    <a
+                        href="https://linkedin.com/in/yasser-manouzi"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Mon profil LinkedIn"
+                        className="inline-flex items-center justify-center p-4 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-sky-500 dark:hover:text-sky-400 hover:border-sky-500 dark:hover:border-sky-500 transition-all transform hover:-translate-y-1"
+                    >
+                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.766s.784-1.766 1.75-1.766 1.75.79 1.75 1.766-.783 1.766-1.75 1.766zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</FadeInSection>
         </>
     );
 };
