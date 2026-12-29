@@ -3,14 +3,14 @@
  * @description Composant qui affiche le contenu principal de la page d'accueil, 
  * incluant toutes les sections (Accueil, Projets, Expérience, etc.).
  */
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Recycle, Users, Eye, Download } from 'lucide-react';
 import FadeInSection from './FadeInSection';
 import { technologies } from '../data/technologies';
-import { toolsAndMethods } from '../data/toolsAndMethods';
+import InteractiveDesk from './InteractiveDesk';
 
 /**
  * @param {object} props - Propriétés du composant.
@@ -23,7 +23,7 @@ import { toolsAndMethods } from '../data/toolsAndMethods';
  */
 const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, CV_FR, CV_EN }) => {
     const { t, i18n } = useTranslation();
-    const { accueilRef, projetsRef, experienceRef, formationRef, aproposRef, contactRef } = refs;
+    const {projetsRef, experienceRef, formationRef, aproposRef, contactRef } = refs;
 
     // --- LOGIQUE POUR L'EFFET "MACHINE À ÉCRIRE" (TYPING) ---
     const phrases = useMemo(() => [t('hero_phrases.1'), t('hero_phrases.2'), t('hero_phrases.3')], [t]);
@@ -53,50 +53,7 @@ const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, 
         return () => clearTimeout(timeoutId);
     }, [currentText, isDeleting, typingSpeed, phraseIndex, phrases]);
 
-    // --- LOGIQUE POUR L'ANIMATION DE PARTICULES EN ARRIÈRE-PLAN ---
-    const { ref: inViewRef, inView } = useInView({ threshold: 0 });
-    const canvasRef = useRef(null);
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let particles = [], animId = null;
-        const particleColor = theme === 'dark' ? 'rgba(56, 189, 248, 0.7)' : 'rgba(2, 132, 199, 0.6)';
-        const resizeCanvas = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            particles = [];
-            for (let i = 0; i < 80; i++) {
-                particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, radius: Math.random() * 2 + 1, dx: (Math.random() - 0.5) * 1.5, dy: (Math.random() - 0.5) * 1.5 });
-            }
-        };
-        const animate = () => {
-            if (!inView) {
-                animId = requestAnimationFrame(animate);
-                return;
-            }
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fillStyle = particleColor;
-                ctx.fill();
-                p.x += p.dx;
-                p.y += p.dy;
-                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-            });
-            animId = requestAnimationFrame(animate);
-        };
-        resizeCanvas();
-        animate();
-        window.addEventListener('resize', resizeCanvas);
-        return () => {
-            window.removeEventListener('resize', resizeCanvas);
-            if (animId) cancelAnimationFrame(animId);
-        };
-    }, [inView, theme]);
-
+   
 
         // Sélectionne le bon CV en fonction de la langue active
     const cvPath = i18n.language.startsWith('fr') ? CV_FR : CV_EN;
@@ -110,29 +67,14 @@ const HomePage = ({ refs, setCurrentPage, projectsData, theme, toolsAndMethods, 
     return (
         <>
             {/* ======================= SECTION ACCUEIL ======================= */}
-            <section id="accueil" ref={(el) => { accueilRef.current = el; inViewRef(el); }} className={`flex flex-col items-center justify-center px-6 text-center pt-20 pb-20 relative overflow-hidden min-h-screen ${theme === 'dark' ? 'bg-gradient-to-br from-gray-900 to-slate-800 text-white' : 'bg-gradient-to-br from-white to-gray-100 text-gray-900'} after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-64 after:bg-gradient-to-t after:from-gray-100 after:to-transparent dark:after:from-slate-800`}>
-                <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
-                <div className="absolute inset-0 flex items-center justify-center z-0">
-                    <div className={`w-96 h-96 bg-sky-500 rounded-full filter blur-3xl animate-pulse-slow ${theme === 'dark' ? 'mix-blend-lighten opacity-30' : 'mix-blend-multiply opacity-20'}`}></div>
-                </div>
-                <div className="relative z-10 animate-fade-in-up">
-                    <h1 className="text-4xl md:text-6xl font-extrabold mb-4 font-heading">{t('hero_greeting')} <span className="text-sky-500">Yasser Manouzi</span></h1>
-                    <p className="text-lg md:text-2xl font-semibold max-w-2xl h-8 mb-6">{currentText}<span className="typing-cursor text-sky-500">|</span></p>
-                    <div className="flex flex-col md:flex-row gap-4 mb-8 justify-center">
-                        <a href="#projets" onClick={(e) => { e.preventDefault(); projetsRef.current.scrollIntoView({ behavior: 'smooth' }); }} className="inline-block px-8 py-4 bg-sky-500 text-white rounded-full shadow-lg hover:bg-sky-600 transition-colors transform hover:-translate-y-1">{t('hero_button_projects')}</a>
-                        <a href="#contact" onClick={(e) => { e.preventDefault(); contactRef.current.scrollIntoView({ behavior: 'smooth' }); }} className="inline-block px-8 py-4 bg-transparent border-2 border-white text-white rounded-full hover:bg-white hover:text-gray-900 transition-colors transform hover:-translate-y-1">{t('hero_button_contact')}</a>
-                    </div>
-                    <div className="flex justify-center gap-6 mt-8">
-                        <a href="https://github.com/YasserManouzi" target="_blank" rel="noopener noreferrer" aria-label="Mon profil GitHub" className="text-gray-300 hover:text-sky-500 transition-colors transform hover:-translate-y-1"><svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.475.087.643-.206.643-.453 0-.222-.007-.975-.011-1.912-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.619.069-.608.069-.608 1.006.07 1.532 1.037 1.532 1.037.89 1.529 2.336 1.087 2.909.832.091-.649.351-1.087.636-1.338-2.22-.253-4.555-1.115-4.555-4.945 0-1.093.39-1.988 1.029-2.695-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.022A9.606 9.606 0 0112 5.044c.85.004 1.701.114 2.492.327 1.909-1.292 2.747-1.022 2.747-1.022.546 1.379.203 2.398.1 2.65.64.707 1.029 1.602 1.029 2.695 0 3.83-2.339 4.687-4.562 4.935.359.307.678.915.678 1.846 0 1.338-.012 2.419-.012 2.747 0 .247.169.542.648.452C19.146 20.19 22 16.438 22 12.017 22 6.484 17.522 2 12 2z" clipRule="evenodd"/></svg></a>
-                        <a href="https://linkedin.com/in/yasser-manouzi" target="_blank" rel="noopener noreferrer" aria-label="Mon profil LinkedIn" className="text-gray-300 hover:text-sky-500 transition-colors transform hover:-translate-y-1"><svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.766s.784-1.766 1.75-1.766 1.75.79 1.75 1.766-.783 1.766-1.75 1.766zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-                    </div>
-                </div>
-                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10">
-                    <a href="#projets" onClick={(e) => { e.preventDefault(); projetsRef.current?.scrollIntoView({ behavior: 'smooth' }); }} aria-label="Faire défiler vers la section projets" className="p-2 text-gray-600/50 hover:text-gray-800 dark:text-white/50 dark:hover:text-white transition-colors animate-bounce">
-                        <ChevronDown size={32} />
-                    </a>
-                </div>
-            </section>
+                    <InteractiveDesk
+            projectsData={projectsData}
+            setCurrentPage={setCurrentPage}
+            refs={refs}
+            theme={theme}
+            CV_FR={CV_FR}
+            CV_EN={CV_EN}
+        />
 
             {/* ======================= SECTION PROJETS ======================= */}
             <FadeInSection>

@@ -87,15 +87,12 @@ const Navbar = ({ isScrolled, currentPage, setCurrentPage, scrollToSection, acti
                     className="flex items-center gap-2 text-2xl font-bold transition-colors duration-300 text-gray-900 dark:text-gray-100 hover:text-sky-500"
                     onClick={(e) => {
                         e.preventDefault();
-                         if (currentPage !== 'home') {
+                        if (currentPage !== 'home') {
                             setCurrentPage('home');
-                            // On attend que la page soit rendue pour scroller
-                            setTimeout(() => {
-                                sections['accueil']?.current?.scrollIntoView({ behavior: 'smooth' });
-                            }, 50);
-                        } else {
-                             window.scrollTo({ top: 0, behavior: 'smooth' });
                         }
+                        setTimeout(() => {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }, 50);
                     }}
                 >
                     <motion.div
