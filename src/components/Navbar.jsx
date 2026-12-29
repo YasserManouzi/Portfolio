@@ -115,8 +115,7 @@ const Navbar = ({ isScrolled, currentPage, setCurrentPage, scrollToSection, acti
                         <a href="#formation" className={getLinkClassName('formation')} onClick={(e) => scrollToSection(e, "formation")}>{t('nav_education')}</a>
                         <a href="#apropos" className={getLinkClassName('apropos')} onClick={(e) => scrollToSection(e, "apropos")}>{t('nav_about')}</a>
                         <a href="#" className={getCoverLetterClassName()} onClick={(e) => { e.preventDefault(); setCurrentPage('coverLetter'); }}>{t('nav_coverLetter')}</a>
-                        <a href="#contact" className={getLinkClassName('contact')} onClick={(e) => scrollToSection(e, "contact")}>{t('nav_contact')}</a>
-                        <a href="mailto:yasser.manouzi.pro@gmail.com" className="inline-block px-4 py-2 bg-sky-500 text-white rounded-full shadow-md hover:bg-sky-600 transition-colors transform hover:-translate-y-1">{t('nav_contact_me')}</a>
+                        <a href="mailto:yassermanouzi@outlook.com" className="inline-block px-4 py-2 bg-sky-500 text-white rounded-full shadow-md hover:bg-sky-600 transition-colors transform hover:-translate-y-1">{t('nav_contact_me')}</a>
                     </nav>
 
                     {/* Contrôles globaux */}
@@ -139,7 +138,6 @@ const Navbar = ({ isScrolled, currentPage, setCurrentPage, scrollToSection, acti
                     <li><a href="#formation" className="block py-2 px-4 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200" onClick={(e) => handleMobileLinkClick(e, "formation")}>{t('nav_education')}</a></li>
                     <li><a href="#apropos" className="block py-2 px-4 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200" onClick={(e) => handleMobileLinkClick(e, "apropos")}>{t('nav_about')}</a></li>
                     <li><a href="#" className="block py-2 px-4 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200" onClick={(e) => handleMobileLinkClick(e, () => setCurrentPage("coverLetter"))}>{t('nav_coverLetter')}</a></li>
-                    <li><a href="#contact" className="block py-2 px-4 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200" onClick={(e) => handleMobileLinkClick(e, "contact")}>{t('nav_contact')}</a></li>
                 </ul>
             </div>
         </header>

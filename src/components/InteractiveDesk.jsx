@@ -1,7 +1,7 @@
 /**
  * @file InteractiveDesk.jsx
  * @description Bureau vu de dessus interactif (v2) avec tilt 3D, écrans vivants (carrousels),
- * galerie dans le panneau latéral et palette de commandes rapide (Ctrl + K).
+ * galerie dans le panneau latéral, dock de navigation rapide et palette de commandes (Ctrl + K).
  */
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
@@ -74,7 +74,7 @@ const InteractiveDesk = ({ projectsData, setCurrentPage, refs, theme, CV_FR, CV_
         ? [projectStages.image]
         : [];
 
-        const drawerImages = activeProject
+    const drawerImages = activeProject
         ? activeProject.images?.length
             ? activeProject.images
             : [activeProject.image]
@@ -85,8 +85,6 @@ const InteractiveDesk = ({ projectsData, setCurrentPage, refs, theme, CV_FR, CV_
         : projectMobile
         ? [projectMobile.image]
         : [];
-
-         
 
     // Rotation douce des écrans du bureau (laptop et smartphone)
     useEffect(() => {
@@ -224,7 +222,6 @@ const InteractiveDesk = ({ projectsData, setCurrentPage, refs, theme, CV_FR, CV_
         );
     }, [projectsData, cmdQuery, t, refs, cvPath, isFr]);
 
-
     const deskItemClass =
         'group relative cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-2xl';
 
@@ -264,6 +261,11 @@ const InteractiveDesk = ({ projectsData, setCurrentPage, refs, theme, CV_FR, CV_
                         </kbd>
                     </button>
                 </div>
+                <p className="mt-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400 animate-pulse">
+                    {isFr
+                        ? 'Cliquez sur les objets pour explorer'
+                        : 'Click on the objects to explore'}
+                </p>
             </div>
 
             {/* ================= ESPACE DE TRAVAIL VU DE DESSUS (TILT 3D) ================= */}
@@ -319,7 +321,7 @@ const InteractiveDesk = ({ projectsData, setCurrentPage, refs, theme, CV_FR, CV_
                                             {t('education_title')}
                                         </p>
                                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                                           ULaval • Montmorency • UQAM
+                                            ULaval • Montmorency • UQAM
                                         </p>
                                     </div>
                                 </div>
@@ -525,7 +527,6 @@ const InteractiveDesk = ({ projectsData, setCurrentPage, refs, theme, CV_FR, CV_
                                         <p className="text-[10px] font-semibold text-center text-sky-300 mt-1.5">
                                             SAM Mobile
                                         </p>
-                                        
                                     </div>
                                 </button>
                             )}
@@ -549,11 +550,55 @@ const InteractiveDesk = ({ projectsData, setCurrentPage, refs, theme, CV_FR, CV_
                 </motion.div>
             </div>
 
+            {/* Dock de navigation rapide (idéal mobile/tablette) */}
+            <div className="mt-8 flex justify-center px-4 w-full">
+                <nav
+                    aria-label={isFr ? 'Navigation rapide du bureau' : 'Quick desk navigation'}
+                    className="inline-flex flex-wrap items-center justify-center gap-1 sm:gap-2 px-3 py-2 rounded-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-lg"
+                >
+                    <button
+                        type="button"
+                        onClick={() => scrollToSection(refs?.aproposRef)}
+                        className="px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-sky-500 dark:hover:text-sky-400 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                        {t('about_title')}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => scrollToSection(refs?.projetsRef)}
+                        className="px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-sky-500 dark:hover:text-sky-400 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                        {t('projects_title')}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => scrollToSection(refs?.experienceRef)}
+                        className="px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-sky-500 dark:hover:text-sky-400 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                        {t('experience_title')}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => scrollToSection(refs?.formationRef)}
+                        className="px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-sky-500 dark:hover:text-sky-400 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                        {t('education_title')}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => scrollToSection(refs?.contactRef)}
+                        className="px-3 py-1.5 text-xs sm:text-sm font-medium text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-900/30 rounded-full transition-colors"
+                    >
+                        {t('hero_button_contact')}
+                    </button>
+                </nav>
+            </div>
+
             {/* Lien discret vers la vue classique */}
             <button
                 type="button"
                 onClick={() => scrollToSection(refs?.projetsRef)}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
             >
                 <span>{isFr ? 'Voir la vue classique' : 'View classic layout'}</span>
                 <ChevronDown size={18} className="animate-bounce" />
